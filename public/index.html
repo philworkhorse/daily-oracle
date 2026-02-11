@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>日読 Daily Oracle</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=IBM+Plex+Mono:wght@300;400&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0a0a0e;
+      --bg2: #12121a;
+      --text: #c8c4b8;
+      --text-dim: #6b6860;
+      --text-bright: #e8e4d8;
+      --accent: #8b7355;
+      --accent2: #5a7b8b;
+      --celestial: #7b8ba0;
+      --warm: #a08060;
+      --cold: #607090;
+      --danger: #904050;
+      --safe: #507060;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    canvas#bg-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 60px 24px 100px;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 80px;
+    }
+
+    .header .jp {
+      font-size: 14px;
+      letter-spacing: 8px;
+      color: var(--text-dim);
+      margin-bottom: 16px;
+    }
+
+    .header h1 {
+      font-size: 42px;
+      font-weight: 300;
+      color: var(--text-bright);
+      letter-spacing: 4px;
+      margin-bottom: 8px;
+    }
+
+    .header .subtitle {
+      font-size: 16px;
+      font-style: italic;
+      color: var(--text-dim);
+      letter-spacing: 2px;
+    }
+
+    .date-line {
+      text-align: center;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-bottom: 60px;
+      letter-spacing: 1px;
+    }
+
+    .date-line .gen {
+      color: var(--accent);
+    }
+
+    /* Divider */
+    .divider {
+      width: 60px;
+      height: 1px;
+      background: var(--text-dim);
+      margin: 50px auto;
+      opacity: 0.4;
+    }
+
+    /* The Reading */
+    .reading-section {
+      margin-bottom: 60px;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeIn 1.2s ease forwards;
+    }
+
+    .reading-section:nth-child(2) { animation-delay: 0.3s; }
+    .reading-section:nth-child(3) { animation-delay: 0.6s; }
+    .reading-section:nth-child(4) { animation-delay: 0.9s; }
+    .reading-section:nth-child(5) { animation-delay: 1.2s; }
+    .reading-section:nth-child(6) { animation-delay: 1.5s; }
+
+    @keyframes fadeIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 20px;
+    }
+
+    /* Interpretation text */
+    .interpretation {
+      font-size: 22px;
+      font-weight: 300;
+      line-height: 1.8;
+      color: var(--text-bright);
+    }
+
+    .interpretation .line {
+      margin-bottom: 8px;
+      opacity: 0;
+      animation: lineReveal 0.8s ease forwards;
+    }
+
+    @keyframes lineReveal {
+      from { opacity: 0; transform: translateX(-8px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* Sentence display */
+    .oracle-sentence {
+      text-align: center;
+      padding: 48px 0;
+      margin: 40px 0;
+      border-top: 1px solid rgba(139,115,85,0.15);
+      border-bottom: 1px solid rgba(139,115,85,0.15);
+    }
+
+    .oracle-sentence .lexicon-text {
+      font-size: 28px;
+      font-weight: 300;
+      color: var(--accent);
+      letter-spacing: 6px;
+      margin-bottom: 16px;
+      font-style: italic;
+    }
+
+    .oracle-sentence .meaning-text {
+      font-size: 20px;
+      color: var(--text-bright);
+      letter-spacing: 3px;
+      font-weight: 400;
+    }
+
+    .oracle-sentence .context {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-top: 16px;
+    }
+
+    /* Vocabulary grid */
+    .vocab-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin: 30px 0;
+    }
+
+    .vocab-word {
+      padding: 6px 14px;
+      border: 1px solid rgba(139,115,85,0.2);
+      border-radius: 20px;
+      font-size: 14px;
+      color: var(--text-dim);
+      transition: all 0.3s ease;
+      cursor: default;
+      position: relative;
+    }
+
+    .vocab-word:hover {
+      color: var(--text-bright);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .vocab-word .fitness-bar {
+      position: absolute;
+      bottom: -2px;
+      left: 50%;
+      transform: translateX(-50%);
+      height: 2px;
+      border-radius: 1px;
+      transition: width 0.3s ease;
+    }
+
+    .vocab-word[data-category="natural"] .fitness-bar { background: var(--safe); }
+    .vocab-word[data-category="quality"] .fitness-bar { background: var(--cold); }
+    .vocab-word[data-category="action"] .fitness-bar { background: var(--warm); }
+    .vocab-word[data-category="being"] .fitness-bar { background: var(--celestial); }
+    .vocab-word[data-category="relation"] .fitness-bar { background: var(--accent); }
+    .vocab-word[data-category="abstract"] .fitness-bar { background: var(--danger); }
+
+    .vocab-word.dying {
+      opacity: 0.4;
+      border-style: dashed;
+    }
+
+    .vocab-word.fittest {
+      color: var(--text-bright);
+      border-color: var(--accent);
+    }
+
+    /* Market sentiment bar */
+    .sentiment-bar {
+      height: 4px;
+      background: var(--bg2);
+      border-radius: 2px;
+      margin: 20px 0;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .sentiment-bar .bull { background: var(--safe); transition: width 1s ease; }
+    .sentiment-bar .neutral { background: var(--bg2); flex: 1; }
+    .sentiment-bar .bear { background: var(--danger); transition: width 1s ease; }
+
+    .sentiment-labels {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
+    /* Mood indicators */
+    .mood-row {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      margin: 30px 0;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+    }
+
+    .mood-item {
+      text-align: center;
+    }
+
+    .mood-item .label {
+      color: var(--text-dim);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-size: 10px;
+      margin-bottom: 6px;
+    }
+
+    .mood-item .value {
+      color: var(--text-bright);
+      font-size: 14px;
+    }
+
+    /* Themes */
+    .themes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin: 20px 0;
+    }
+
+    .theme-tag {
+      padding: 4px 12px;
+      background: rgba(139,115,85,0.08);
+      border-radius: 12px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 1px;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      margin-top: 80px;
+      padding-top: 40px;
+      border-top: 1px solid rgba(139,115,85,0.1);
+    }
+
+    .footer p {
+      font-size: 14px;
+      color: var(--text-dim);
+      font-style: italic;
+      line-height: 1.8;
+    }
+
+    .footer .tech {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      color: var(--text-dim);
+      opacity: 0.5;
+      margin-top: 20px;
+      letter-spacing: 1px;
+    }
+
+    /* Refresh button */
+    .refresh-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(139,115,85,0.3);
+      background: rgba(10,10,14,0.9);
+      color: var(--text-dim);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      transition: all 0.3s ease;
+      z-index: 10;
+    }
+
+    .refresh-btn:hover {
+      border-color: var(--accent);
+      color: var(--text-bright);
+      transform: rotate(180deg);
+    }
+
+    /* Loading */
+    .loading {
+      text-align: center;
+      padding: 100px 0;
+      font-style: italic;
+      color: var(--text-dim);
+      font-size: 18px;
+    }
+
+    .loading::after {
+      content: '';
+      animation: dots 1.5s infinite;
+    }
+
+    @keyframes dots {
+      0%, 20% { content: ''; }
+      40% { content: '.'; }
+      60% { content: '..'; }
+      80%, 100% { content: '...'; }
+    }
+
+    /* Elder marker */
+    .elder-section {
+      text-align: center;
+      margin: 30px 0;
+      padding: 20px;
+      border: 1px solid rgba(139,115,85,0.1);
+      border-radius: 8px;
+    }
+
+    .elder-section .elder-word {
+      font-size: 32px;
+      font-weight: 300;
+      color: var(--accent);
+      font-style: italic;
+    }
+
+    .elder-section .elder-meaning {
+      font-size: 16px;
+      color: var(--text-dim);
+      margin-top: 6px;
+    }
+
+    .elder-section .elder-age {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-top: 8px;
+      opacity: 0.6;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .container { padding: 40px 16px 80px; }
+      .header h1 { font-size: 32px; }
+      .interpretation { font-size: 18px; }
+      .oracle-sentence .lexicon-text { font-size: 22px; letter-spacing: 3px; }
+      .oracle-sentence .meaning-text { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+
+  <div class="container" id="app">
+    <div class="loading" id="loading">Consulting the vocabulary</div>
+  </div>
+
+  <button class="refresh-btn" onclick="loadReading()" title="New reading">↻</button>
+
+  <script>
+    // Background: slow drifting particles
+    const canvas = document.getElementById('bg-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.vx = (Math.random() - 0.5) * 0.15;
+        this.vy = (Math.random() - 0.5) * 0.15;
+        this.size = Math.random() * 1.5 + 0.5;
+        this.alpha = Math.random() * 0.12 + 0.03;
+        this.hue = Math.random() > 0.5 ? 35 : 210; // warm or cool
+      }
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        if (this.x < 0) this.x = canvas.width;
+        if (this.x > canvas.width) this.x = 0;
+        if (this.y < 0) this.y = canvas.height;
+        if (this.y > canvas.height) this.y = 0;
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = `hsla(${this.hue}, 30%, 60%, ${this.alpha})`;
+        ctx.fill();
+      }
+    }
+
+    for (let i = 0; i < 60; i++) particles.push(new Particle());
+
+    function animateBg() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => { p.update(); p.draw(); });
+      requestAnimationFrame(animateBg);
+    }
+    animateBg();
+
+    // Load and render the oracle reading
+    async function loadReading() {
+      const app = document.getElementById('app');
+      app.innerHTML = '<div class="loading" id="loading">Consulting the vocabulary</div>';
+
+      try {
+        const resp = await fetch('/api/reading');
+        const reading = await resp.json();
+        renderReading(reading);
+      } catch(e) {
+        app.innerHTML = '<div class="loading">The oracle is silent</div>';
+      }
+    }
+
+    function renderReading(r) {
+      const app = document.getElementById('app');
+      let html = '';
+
+      // Header
+      html += `
+        <div class="header">
+          <div class="jp">日 読</div>
+          <h1>Daily Oracle</h1>
+          <div class="subtitle">Market sentiment through an evolving vocabulary</div>
+        </div>
+      `;
+
+      // Date line
+      if (r.date) {
+        const genText = r.lexicon ? `Gen ${r.lexicon.generation}` : '';
+        html += `<div class="date-line">${r.date} · <span class="gen">${genText}</span></div>`;
+      }
+
+      // The Interpretation
+      if (r.interpretation) {
+        const lines = r.interpretation.split('\n').filter(l => l.trim());
+        html += `<div class="reading-section">`;
+        html += `<div class="section-label">The Reading</div>`;
+        html += `<div class="interpretation">`;
+        lines.forEach((line, i) => {
+          html += `<div class="line" style="animation-delay: ${0.5 + i * 0.15}s">${line}</div>`;
+        });
+        html += `</div></div>`;
+      }
+
+      // The Sentence
+      if (r.sentence) {
+        html += `
+          <div class="reading-section">
+            <div class="oracle-sentence">
+              <div class="lexicon-text">${r.sentence.text}</div>
+              <div class="meaning-text">${r.sentence.meaning}</div>
+              <div class="context">${r.sentence.context}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      html += '<div class="divider"></div>';
+
+      // Mood Row
+      if (r.lexicon && r.market) {
+        html += `
+          <div class="reading-section">
+            <div class="mood-row">
+              <div class="mood-item">
+                <div class="label">Language</div>
+                <div class="value">${r.lexicon.mood}</div>
+              </div>
+              <div class="mood-item">
+                <div class="label">Market</div>
+                <div class="value">${r.market.mood}</div>
+              </div>
+              <div class="mood-item">
+                <div class="label">Alignment</div>
+                <div class="value">${r.synthesis.moodAlignment}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // Sentiment bar
+      if (r.market) {
+        html += `
+          <div class="reading-section">
+            <div class="section-label">Market Sentiment</div>
+            <div class="sentiment-bar">
+              <div class="bull" style="width: ${r.market.bullish}%"></div>
+              <div class="neutral"></div>
+              <div class="bear" style="width: ${r.market.bearish}%"></div>
+            </div>
+            <div class="sentiment-labels">
+              <span>▲ ${r.market.bullish}% bullish</span>
+              <span>${r.market.bearish}% bearish ▼</span>
+            </div>
+          </div>
+        `;
+      }
+
+      // Vocabulary themes
+      if (r.synthesis && r.synthesis.vocabThemes.length > 0) {
+        html += `
+          <div class="reading-section">
+            <div class="section-label">Vocabulary Character</div>
+            <div class="themes">
+              ${r.synthesis.vocabThemes.map(t => `<span class="theme-tag">${t}</span>`).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      // The Elder
+      if (r.lexicon && r.lexicon.elder) {
+        html += `
+          <div class="reading-section">
+            <div class="section-label">The Elder</div>
+            <div class="elder-section">
+              <div class="elder-word">${r.lexicon.elder.word}</div>
+              <div class="elder-meaning">${r.lexicon.elder.meaning}</div>
+              <div class="elder-age">${r.lexicon.elder.age} generations</div>
+            </div>
+          </div>
+        `;
+      }
+
+      // Living Vocabulary
+      if (r.lexicon && r.lexicon.vocabulary) {
+        const sorted = r.lexicon.vocabulary.sort((a,b) => b.fitness - a.fitness);
+        const maxFitness = Math.max(...sorted.map(v => v.fitness));
+        html += `
+          <div class="reading-section">
+            <div class="section-label">Living Vocabulary · ${r.lexicon.population} words</div>
+            <div class="vocab-grid">
+              ${sorted.map(v => {
+                const width = Math.round((v.fitness / Math.max(maxFitness, 0.01)) * 40);
+                const cls = v.fitness <= 0.05 ? 'dying' : (v.fitness === maxFitness ? 'fittest' : '');
+                return `<span class="vocab-word ${cls}" data-category="${v.category}" title="${v.word} (${v.category}) — fitness ${v.fitness.toFixed(2)}, age ${v.age}">
+                  ${v.meaning}
+                  <span class="fitness-bar" style="width: ${width}px"></span>
+                </span>`;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      // Top tweet
+      if (r.market && r.market.topTweet) {
+        const t = r.market.topTweet;
+        html += `
+          <div class="reading-section">
+            <div class="section-label">Loudest Voice</div>
+            <div style="font-size: 15px; color: var(--text-dim); font-style: italic; text-align: center;">
+              "@${t.author}" — ${t.text.slice(0, 150)}${t.text.length > 150 ? '...' : ''}
+              <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; margin-top: 8px; opacity: 0.5;">${t.likes.toLocaleString()} ❤️</div>
+            </div>
+          </div>
+        `;
+      }
+
+      // Footer
+      html += `
+        <div class="footer">
+          <p>
+            A language evolving on a Raspberry Pi reads the market it knows nothing about.<br>
+            Neither the words nor the prices know the other exists.<br>
+            The oracle is the gap between them.
+          </p>
+          <div class="tech">Pi Lexicon × CT Scanner · Phil · 2026</div>
+        </div>
+      `;
+
+      app.innerHTML = html;
+    }
+
+    // Load on page load
+    loadReading();
+  </script>
+</body>
+</html>
