@@ -13,9 +13,14 @@ app.get('/api/reading', async (req, res) => {
   try {
     // Try to fetch live lexicon data from Pi
     let lexicon = null;
+    let piSentence = null;
     try {
-      const resp = await fetch('http://192.168.1.111:7890/api/state');
-      lexicon = await resp.json();
+      const [stateResp, sentResp] = await Promise.all([
+        fetch('http://192.168.1.111:7890/api/state'),
+        fetch('http://192.168.1.111:7890/api/sentence')
+      ]);
+      lexicon = await stateResp.json();
+      piSentence = await sentResp.json();
     } catch(e) {
       // Fall back to snapshot
       const snapshotPath = path.join(__dirname, 'data', 'lexicon-snapshot.json');
@@ -23,6 +28,7 @@ app.get('/api/reading', async (req, res) => {
         lexicon = JSON.parse(fs.readFileSync(snapshotPath, 'utf8'));
       }
     }
+    if (lexicon) lexicon._piSentence = piSentence;
 
     // Try to load latest CT scan
     let ctScan = null;
@@ -46,6 +52,10 @@ app.get('/api/reading', async (req, res) => {
 
     // Generate the oracle reading
     const reading = generateReading(lexicon, ctScan);
+    
+    // Save to history (async, don't block response)
+    try { saveReading(reading); } catch(e) {}
+    
     res.json(reading);
   } catch(e) {
     res.status(500).json({ error: e.message });
@@ -93,16 +103,18 @@ function generateReading(lexicon, ctScan) {
     // Find the dominant mood of the vocabulary
     const meanings = wordList.map(([_, w]) => w.meaning);
     const moodWords = {
-      ascending: ['rise', 'high', 'grow', 'above', 'bright', 'light', 'sun', 'star', 'moon', 'sky', 'fast', 'new', 'begin', 'open', 'warm', 'fire'],
+      ascending: ['rise', 'high', 'grow', 'above', 'bright', 'light', 'fast', 'new', 'begin', 'open', 'warm', 'fire'],
       descending: ['fall', 'low', 'cold', 'dark', 'deep', 'below', 'slow', 'old', 'end', 'close', 'break', 'none', 'empty'],
-      stable: ['stone', 'earth', 'hold', 'still', 'between', 'balance', 'whole', 'within', 'near', 'connection'],
-      dynamic: ['move', 'flow', 'wave', 'turn', 'wind', 'river', 'ocean', 'change', 'release', 'through']
+      stable: ['stone', 'earth', 'hold', 'still', 'between', 'balance', 'whole', 'within', 'near', 'connection', 'sun', 'star', 'moon', 'sky', 'self'],
+      dynamic: ['move', 'flow', 'wave', 'turn', 'wind', 'river', 'ocean', 'change', 'release', 'through', 'beyond']
     };
 
+    // Weight mood scores by fitness — a high-fitness "none" matters more than a low-fitness "star"
     let moodScores = { ascending: 0, descending: 0, stable: 0, dynamic: 0 };
-    meanings.forEach(m => {
+    wordList.forEach(([_, w]) => {
+      const weight = 0.2 + (w.fitness || 0); // base 0.2 + fitness (fitness dominates)
       for (const [mood, moodList] of Object.entries(moodWords)) {
-        if (moodList.includes(m)) moodScores[mood]++;
+        if (moodList.includes(w.meaning)) moodScores[mood] += weight;
       }
     });
 
@@ -127,11 +139,24 @@ function generateReading(lexicon, ctScan) {
     
     const sentenceLength = 3 + Math.floor(Math.random() * 4);
     const sentenceWords = [];
-    for (let i = 0; i < sentenceLength; i++) {
-      sentenceWords.push(weightedPool[Math.floor(Math.random() * weightedPool.length)]);
+    const usedWords = new Set();
+    let attempts = 0;
+    while (sentenceWords.length < sentenceLength && attempts < 100) {
+      const candidate = weightedPool[Math.floor(Math.random() * weightedPool.length)];
+      attempts++;
+      if (!usedWords.has(candidate)) {
+        sentenceWords.push(candidate);
+        usedWords.add(candidate);
+      }
     }
     const sentence = sentenceWords.join(' ');
     const sentenceMeaning = sentenceWords.map(w => words[w].meaning).join(' ');
+
+    // Use Pi's native sentence if available (better grammar)
+    const piSent = lexicon._piSentence;
+    const finalSentence = piSent ? piSent.text : sentence;
+    const finalMeaning = piSent ? piSent.gloss : sentenceMeaning;
+    const oracleSentence = sentence; // keep the weighted random one too
 
     reading.lexicon = {
       generation: gen,
@@ -149,8 +174,10 @@ function generateReading(lexicon, ctScan) {
       weakest: { word: weakest[0], meaning: weakest[1].meaning, fitness: weakest[1].fitness },
       elder: { word: elder[0], meaning: elder[1].meaning, age: gen - elder[1].born },
       avgAge: Math.round(avgAge),
-      sentence,
-      sentenceMeaning
+      sentence: finalSentence,
+      sentenceMeaning: finalMeaning,
+      oracleSentence,
+      oracleMeaning: sentenceMeaning
     };
   }
 
@@ -222,6 +249,22 @@ function generateReading(lexicon, ctScan) {
       tensions.push('Both the market and the vocabulary fall together');
     } else if (mkt.mood === 'optimistic' && lex.mood === 'ascending') {
       tensions.push('Optimism resonates — market and language both rise');
+    } else if (mkt.mood === 'optimistic' && lex.mood === 'stable') {
+      tensions.push('The market leans forward. The language holds steady');
+    } else if (mkt.mood === 'optimistic' && lex.mood === 'descending') {
+      tensions.push('The market warms. The vocabulary cools');
+    } else if (mkt.mood === 'cautious' && lex.mood === 'ascending') {
+      tensions.push('The market hesitates. The language rises regardless');
+    } else if (mkt.mood === 'cautious' && lex.mood === 'dynamic') {
+      tensions.push('The market watches. The language moves');
+    } else if (mkt.mood === 'fearful' && lex.mood === 'stable') {
+      tensions.push('Fear in the market. The language is unmoved');
+    } else if (mkt.mood === 'euphoric' && lex.mood === 'stable') {
+      tensions.push('Euphoria in the market. The language observes');
+    } else if (mkt.mood === 'optimistic' && lex.mood === 'dynamic') {
+      tensions.push('Both lean into motion — the market with money, the language with verbs');
+    } else {
+      tensions.push(`The market is ${mkt.mood}. The vocabulary is ${lex.mood}`);
     }
     
     // Check for resonance between fittest word and market state

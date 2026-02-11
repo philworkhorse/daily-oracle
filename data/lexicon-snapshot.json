@@ -1,20 +1,10 @@
 {
   "words": {
-    "lakuri": {
-      "meaning": "high",
-      "category": "quality",
-      "born": 3107,
-      "uses": 25,
-      "fitness": 0.09999999999999885,
-      "history": [
-        "lakuri"
-      ]
-    },
     "kiori": {
       "meaning": "self",
       "category": "being",
       "born": 3119,
-      "uses": 22,
+      "uses": 23,
       "fitness": 0.1999999999999995,
       "history": [
         "kiori"
@@ -25,7 +15,7 @@
       "category": "natural",
       "born": 3126,
       "uses": 14,
-      "fitness": 0.15000000000000013,
+      "fitness": 0.05000000000000013,
       "history": [
         "okena"
       ]
@@ -35,7 +25,7 @@
       "category": "abstract",
       "born": 3127,
       "uses": 10,
-      "fitness": 0.10000000000000013,
+      "fitness": 1.249000902703301e-16,
       "history": [
         "nisevi"
       ]
@@ -44,7 +34,7 @@
       "meaning": "fall",
       "category": "action",
       "born": 3128,
-      "uses": 13,
+      "uses": 15,
       "fitness": 0.05000000000000007,
       "history": [
         "netu"
@@ -54,8 +44,8 @@
       "meaning": "cold",
       "category": "quality",
       "born": 3129,
-      "uses": 19,
-      "fitness": 0.6999999999999992,
+      "uses": 20,
+      "fitness": 0.5999999999999991,
       "history": [
         "wuroe"
       ]
@@ -64,7 +54,7 @@
       "meaning": "between",
       "category": "relation",
       "born": 3133,
-      "uses": 13,
+      "uses": 14,
       "fitness": 0.39999999999999997,
       "history": [
         "otom"
@@ -75,7 +65,7 @@
       "category": "quality",
       "born": 3136,
       "uses": 8,
-      "fitness": 0.4500000000000001,
+      "fitness": 0.35000000000000014,
       "history": [
         "mi"
       ]
@@ -85,7 +75,7 @@
       "category": "action",
       "born": 3137,
       "uses": 11,
-      "fitness": 0.5999999999999999,
+      "fitness": 0.49999999999999983,
       "history": [
         "nuhane"
       ]
@@ -94,8 +84,8 @@
       "meaning": "move",
       "category": "action",
       "born": 3139,
-      "uses": 5,
-      "fitness": 0.09999999999999991,
+      "uses": 7,
+      "fitness": 0.1999999999999999,
       "history": [
         "reeke"
       ]
@@ -104,7 +94,7 @@
       "meaning": "stone",
       "category": "natural",
       "born": 3140,
-      "uses": 12,
+      "uses": 13,
       "fitness": 0.5499999999999994,
       "history": [
         "tinurem"
@@ -115,7 +105,7 @@
       "category": "quality",
       "born": 3141,
       "uses": 12,
-      "fitness": 0.49999999999999994,
+      "fitness": 0.39999999999999997,
       "history": [
         "nu"
       ]
@@ -124,7 +114,7 @@
       "meaning": "moon",
       "category": "natural",
       "born": 3144,
-      "uses": 6,
+      "uses": 7,
       "fitness": 0.35,
       "history": [
         "weali"
@@ -135,7 +125,7 @@
       "category": "action",
       "born": 3145,
       "uses": 9,
-      "fitness": 0.4999999999999996,
+      "fitness": 0.39999999999999963,
       "history": [
         "runi"
       ]
@@ -144,8 +134,8 @@
       "meaning": "whole",
       "category": "being",
       "born": 3146,
-      "uses": 10,
-      "fitness": 0.05000000000000002,
+      "uses": 12,
+      "fitness": 0.15000000000000002,
       "history": [
         "rimeke"
       ]
@@ -154,8 +144,8 @@
       "meaning": "none",
       "category": "being",
       "born": 3147,
-      "uses": 10,
-      "fitness": 0.5999999999999996,
+      "uses": 13,
+      "fitness": 0.6999999999999995,
       "history": [
         "navoma"
       ]
@@ -165,7 +155,7 @@
       "category": "action",
       "born": 3148,
       "uses": 2,
-      "fitness": 0.25000000000000006,
+      "fitness": 0.15000000000000008,
       "history": [
         "pukeni"
       ]
@@ -174,8 +164,8 @@
       "meaning": "dark",
       "category": "quality",
       "born": 3149,
-      "uses": 9,
-      "fitness": 0.30000000000000004,
+      "uses": 11,
+      "fitness": 0.4000000000000001,
       "history": [
         "vilaka"
       ]
@@ -184,8 +174,8 @@
       "meaning": "star",
       "category": "natural",
       "born": 3150,
-      "uses": 4,
-      "fitness": 0.5499999999999998,
+      "uses": 5,
+      "fitness": 0.5499999999999997,
       "history": [
         "heli"
       ]
@@ -195,7 +185,7 @@
       "category": "quality",
       "born": 3152,
       "uses": 2,
-      "fitness": 0.45,
+      "fitness": 0.35000000000000003,
       "history": [
         "a"
       ]
@@ -205,9 +195,19 @@
       "category": "relation",
       "born": 3153,
       "uses": 1,
-      "fitness": 0.6,
+      "fitness": 0.49999999999999994,
       "history": [
         "hisu"
+      ]
+    },
+    "uma": {
+      "meaning": "beyond",
+      "category": "relation",
+      "born": 3155,
+      "uses": 0,
+      "fitness": 0.5,
+      "history": [
+        "uma"
       ]
     }
   },
@@ -5973,9 +5973,9 @@
       "born": 3153
     }
   },
-  "generation": 3153,
+  "generation": 3155,
   "created": "2026-02-10T20:11:47.796968",
-  "last_evolved": "2026-02-11T13:12:03.936424",
+  "last_evolved": "2026-02-11T14:12:04.257636",
   "sound_shifts": [
     {
       "gen": 1098,
@@ -6159,13 +6159,6 @@
     }
   ],
   "extinct": [
-    {
-      "word": "wimkene",
-      "meaning": "earth",
-      "born": 3052,
-      "died": 3076,
-      "uses": 12
-    },
     {
       "word": "uzama",
       "meaning": "give",
@@ -6508,11 +6501,18 @@
       "born": 3132,
       "died": 3152,
       "uses": 6
+    },
+    {
+      "word": "lakuri",
+      "meaning": "high",
+      "born": 3107,
+      "died": 3155,
+      "uses": 25
     }
   ],
   "stats": {
-    "total_generated": 2194,
-    "total_extinct": 2173,
+    "total_generated": 2195,
+    "total_extinct": 2174,
     "total_compounds": 480,
     "total_shifts": 43
   }

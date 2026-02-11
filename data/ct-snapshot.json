@@ -1,79 +1,81 @@
 {
-  "timestamp": "2026-02-11T13:34:39.384Z",
+  "timestamp": "2026-02-11T14:14:41.432Z",
   "stats": {
     "listTweets": 50,
     "followingTweets": 50,
     "totalTweets": 100
   },
   "sentiment": {
-    "bullish": 7,
+    "bullish": 15,
     "bearish": 5,
-    "neutral": 88,
+    "neutral": 80,
     "total": 100
   },
   "topTickers": [
     [
-      "$PENGUIN",
-      1
-    ],
-    [
       "$PUMP",
+      2
+    ],
+    [
+      "$BTC",
+      2
+    ],
+    [
+      "$CLAWD",
       1
     ],
     [
-      "$WOJAK",
+      "$CLAW",
       1
     ],
     [
-      "$GSD",
+      "$BOBO",
       1
     ],
     [
-      "$JUP",
+      "$BABA",
       1
     ],
     [
-      "$MET",
-      1
-    ],
-    [
-      "$MAD",
+      "$XRP",
       1
     ]
   ],
   "byCategory": {
     "crypto": [
       {
-        "ticker": "$PENGUIN",
-        "count": 1
-      },
-      {
         "ticker": "$PUMP",
+        "count": 2
+      },
+      {
+        "ticker": "$CLAWD",
         "count": 1
       },
       {
-        "ticker": "$WOJAK",
+        "ticker": "$CLAW",
         "count": 1
       },
       {
-        "ticker": "$GSD",
-        "count": 1
-      },
-      {
-        "ticker": "$JUP",
-        "count": 1
-      },
-      {
-        "ticker": "$MET",
-        "count": 1
-      },
-      {
-        "ticker": "$MAD",
+        "ticker": "$BOBO",
         "count": 1
       }
     ],
-    "crypto-major": [],
-    "stock": [],
+    "crypto-major": [
+      {
+        "ticker": "$BTC",
+        "count": 2
+      },
+      {
+        "ticker": "$XRP",
+        "count": 1
+      }
+    ],
+    "stock": [
+      {
+        "ticker": "$BABA",
+        "count": 1
+      }
+    ],
     "commodity": [],
     "metal": [],
     "index": []
@@ -83,151 +85,166 @@
       "gold": 3,
       "copper": 2,
       "corn": 1,
-      "coffee": 1,
-      "oil": 1
+      "coffee": 1
     },
     "metals": {
       "gold": 3
     },
     "macro": {
       "jobs report": 2,
-      "unemployment": 1,
-      "nonfarm": 1,
-      "dxy": 1
+      "unemployment": 2,
+      "fed": 3,
+      "rate cut": 2,
+      "dollar": 1,
+      "cpi": 1,
+      "inflation": 1
     },
     "industry": {
       "firing": 1,
-      "layoff": 1
+      "layoff": 1,
+      "fired": 1
     }
   },
   "tickerDetails": {
-    "$PENGUIN": [
+    "$CLAWD": [
       {
-        "author": "whalewatchalert",
-        "text": "A $PENGUIN whale just bought $10.72K of $PENGUIN at $19.2M MC 🐳\n\nhttps://t.co/gYO5LgprKU",
-        "likes": 0,
+        "author": "0xSammy",
+        "text": "OpenClaw roundup (Feb 11th, 2026)\n\nYou can't make this up; agent bounty to advertise \"pre-order lobsters online\" and I stumbled across the sign in person\n\nNo fluff \"lobster Clanker\" roundup to get you",
+        "likes": 1,
+        "retweets": 0
+      }
+    ],
+    "$CLAW": [
+      {
+        "author": "0xSammy",
+        "text": "OpenClaw roundup (Feb 11th, 2026)\n\nYou can't make this up; agent bounty to advertise \"pre-order lobsters online\" and I stumbled across the sign in person\n\nNo fluff \"lobster Clanker\" roundup to get you",
+        "likes": 1,
         "retweets": 0
       }
     ],
     "$PUMP": [
       {
         "author": "whalewatchalert",
-        "text": "A $PUMP whale just bought $11.99K of $PUMP at $1.84B MC 🐳\n\nhttps://t.co/h1DxYQdXGW",
+        "text": "A $PUMP whale just bought $20K of $PUMP at $1.92B MC 🐳\n\nhttps://t.co/xd6t8btjJT",
+        "likes": 0,
+        "retweets": 0
+      },
+      {
+        "author": "whalewatchalert",
+        "text": "A $PUMP whale just bought $18.29K of $PUMP at $1.88B MC 🐳\n\nhttps://t.co/TuOPxS1ojd",
         "likes": 0,
         "retweets": 0
       }
     ],
-    "$WOJAK": [
+    "$BOBO": [
       {
         "author": "rekt_tekashi",
-        "text": "RT @datboispecial: $WOJAK on ETH volume 😭😂\n\n“huh?????”\n“that’s as loud as it will go.”\n“ayo, I can’t hear shit.”\n“switch the cables” https:…",
+        "text": "RT @bobocouncil: Honestly, we can't think of a meme \nthat Frame Mogs any harder. $BOBO 🐻 https://t.co/A2lQeOFEgB",
         "likes": 0,
+        "retweets": 7
+      }
+    ],
+    "$BTC": [
+      {
+        "author": "RunnerXBT",
+        "text": "RT @coingecko: TODAY: Bitdeer has reportedly sold 25% of their total Bitcoin holdings (487 $BTC). https://t.co/ltJAgFPEk0",
+        "likes": 0,
+        "retweets": 51
+      },
+      {
+        "author": "cryptomanran",
+        "text": "\"Bitcoin topped on apathy, not euphoria.\" - @intocryptoverse \nThat changes the entire roadmap to the next $BTC bottom.\n\nBen says the cycle low should align with the broader four-year rhythm seen in bo",
+        "likes": 56,
+        "retweets": 7
+      }
+    ],
+    "$BABA": [
+      {
+        "author": "0xDamien",
+        "text": "@solana oh $BABA",
+        "likes": 0,
+        "retweets": 0
+      }
+    ],
+    "$XRP": [
+      {
+        "author": "1914ad",
+        "text": "BREAKING: Japan Signals Hope for $XRP Investors https://t.co/hpsg5Lt9ti",
+        "likes": 10,
         "retweets": 1
-      }
-    ],
-    "$GSD": [
-      {
-        "author": "official_taches",
-        "text": "RT @lowcap_hunter: You can now chat with AI about anything related to the $GSD github repo here:\n\nhttps://t.co/rV9NlkHcug\n\nAsk about the ar…",
-        "likes": 0,
-        "retweets": 6
-      }
-    ],
-    "$JUP": [
-      {
-        "author": "whalewatchalert",
-        "text": "A $JUP whale just bought $17.66K of $MET at $204.98M MC 🐳\n\nhttps://t.co/Iaz2aTKzVu",
-        "likes": 1,
-        "retweets": 0
-      }
-    ],
-    "$MET": [
-      {
-        "author": "whalewatchalert",
-        "text": "A $JUP whale just bought $17.66K of $MET at $204.98M MC 🐳\n\nhttps://t.co/Iaz2aTKzVu",
-        "likes": 1,
-        "retweets": 0
-      }
-    ],
-    "$MAD": [
-      {
-        "author": "BagsEarnings",
-        "text": "Earnings Report: @madfctry verified earnings for $MAD on @BagsApp 💰\n\nhttps://t.co/l0f2CZfvDV",
-        "likes": 1,
-        "retweets": 0
       }
     ]
   },
   "highEngagement": [
     {
-      "author": "ZelenskyyUa",
-      "text": "I thank His Holiness @Pontifex for his prayers and deeds in support of Ukraine. The recent delivery of generators and medicines to Ukraine, as Russia continues to attack our energy infrastructure during the winter cold, is a strong contribution to our resilience. This is an examp",
-      "likes": 570,
-      "retweets": 112,
-      "url": "https://x.com/ZelenskyyUa/status/2021572100583035374"
+      "author": "solana",
+      "text": "JUST IN: Alibaba, the world’s largest ecommerce company, demos high-performance Solana RPCs https://t.co/wwqVLelqUv",
+      "likes": 1590,
+      "retweets": 241,
+      "url": "https://x.com/solana/status/2021433433650758052"
     },
     {
-      "author": "mert",
-      "text": "if solana doesn't do it, others can and will\n\nnever underestimate competition",
-      "likes": 286,
-      "retweets": 15,
-      "url": "https://x.com/mert/status/2021540727512289518"
-    },
-    {
-      "author": "CharlesDoBronxs",
-      "text": "Ne jamais abandonner",
-      "likes": 243,
-      "retweets": 35,
-      "url": "https://x.com/CharlesDoBronxs/status/2021573721056489794"
-    },
-    {
-      "author": "mert",
-      "text": "this is awesome, love to see some interesting competition\n\nas the name suggests, this also means that Canton is now worth precisely zero",
-      "likes": 207,
-      "retweets": 6,
-      "url": "https://x.com/mert/status/2021546708665045241"
-    },
-    {
-      "author": "ZelenskyyUa",
-      "text": "Дякую Його Святості Папі Римському Леву XIV за молитви та діяння на підтримку України. Нещодавнє постачання генераторів і медикаментів до України, саме тоді коли Росія продовжує завдавати ударів по нашій енергетичній інфраструктурі під час зимових холодів, – це вагомий внесок у з",
-      "likes": 182,
-      "retweets": 19,
-      "url": "https://x.com/ZelenskyyUa/status/2021572103011496169"
+      "author": "CryptoKaleo",
+      "text": "How is my entire for you page this article???",
+      "likes": 289,
+      "retweets": 5,
+      "url": "https://x.com/CryptoKaleo/status/2021568161334890516"
     },
     {
       "author": "based16z",
       "text": "Haven't seen this really take off in crypto but it does seem more likely that the most profitable/powerful entities may have zero humans within a few years https://t.co/IxISb472nR",
-      "likes": 171,
+      "likes": 172,
       "retweets": 17,
       "url": "https://x.com/based16z/status/2021438019623059486"
     },
     {
       "author": "mert",
-      "text": "\"sentiment feels like 2017\" \n\n— michael, shitcoin rotator, born 2007",
-      "likes": 160,
-      "retweets": 2,
-      "url": "https://x.com/mert/status/2021537068120433048"
+      "text": "it is legal to take a colossal dump on retail, deal BTS with foreign countries for bundled shitcoins, deal in insider information\n\nbut it is illegal to use math that lets users be free from surveillance\n\nthink.",
+      "likes": 164,
+      "retweets": 13,
+      "url": "https://x.com/mert/status/2021549342226784269"
     },
     {
-      "author": "himgajria",
-      "text": "Imagine looking back a year from now and thinking: \n\n“This is the industry I log into every day, yet I missed its biggest movement even after seeing it on the timeline every single day”\n\nCouldn’t be me.",
-      "likes": 155,
-      "retweets": 15,
-      "url": "https://x.com/himgajria/status/2021358208313590126"
-    },
-    {
-      "author": "CryptoKaleo",
-      "text": "How is my entire for you page this article???",
-      "likes": 142,
+      "author": "mert",
+      "text": "me: the sellers are done\n\nthe sellers: https://t.co/Un4YXUP7Rd",
+      "likes": 159,
       "retweets": 4,
-      "url": "https://x.com/CryptoKaleo/status/2021568161334890516"
+      "url": "https://x.com/mert/status/2021561299201900989"
     },
     {
       "author": "DeItaone",
-      "text": "🚨 US LABOR JAN NONFARM PAYROLLS +130K; CONSENSUS +55K\n\nUS JAN UNEMPLOYMENT RATE 4.3%; CONSENSUS 4.4%\n\nUS JAN AVERAGE HOURLY EARNINGS +0.41%, OR +$0.15 TO $37.17; OVER YEAR +3.71%\n\nUS JAN PRIVATE SECTOR PAYROLLS +172K AND GOVERNMENT PAYROLLS -42K\n\nUS JAN AVERAGE WORKWEEK +0.1 HOU",
-      "likes": 136,
-      "retweets": 65,
-      "url": "https://x.com/DeItaone/status/2021577774184403306"
+      "text": "US JOB GROWTH REBOUNDS, UNEMPLOYMENT FALLS\n\nU.S. employers added 130,000 jobs in January, the strongest gain in over a year, and the unemployment rate fell to 4.3%, signaling a stabilizing labor market.\n\nHiring was led by health care, with gains also in construction, business ser",
+      "likes": 153,
+      "retweets": 30,
+      "url": "https://x.com/DeItaone/status/2021585500583153944"
+    },
+    {
+      "author": "deltaxbt",
+      "text": "oh i see algod is back\njust a reminder to you all that he’s a piece of shit and took advantage of people during the ftx meltdown",
+      "likes": 146,
+      "retweets": 4,
+      "url": "https://x.com/deltaxbt/status/2021572336755822935"
+    },
+    {
+      "author": "mert",
+      "text": "you may be annoyed by my zcash shilling\n\nthat's ok, if even 10 people wake up to what will happen soon, it's worth it\n\npeople often talk about the dangers of AI, but for the dangers of blockchains they mistakenly point out speculation\n\nthat's just gambling and it exists in all ma",
+      "likes": 141,
+      "retweets": 17,
+      "url": "https://x.com/mert/status/2021552911281434730"
+    },
+    {
+      "author": "GwartyGwart",
+      "text": "AI people leaving jobs:\n“I have spoken to god. He will soon be on all of your Mac Minis. I will live out my time on earth scavenging for mushrooms.”\n\nCrypto people leaving jobs: \n“Approximately 45 seconds ago my tokens unlocked. Looking for more opportunities to unlock tokens!”",
+      "likes": 124,
+      "retweets": 8,
+      "url": "https://x.com/GwartyGwart/status/2021554068695769579"
+    },
+    {
+      "author": "DeItaone",
+      "text": "GOLDMAN: LABOR TIGHTENS, FED FOCUS TURNS TO INFLATION\n\nGoldman’s Kay Haigh says the labor market is tightening again, though more progress is needed. With growth beating expectations, the Fed’s focus is shifting back to inflation.\n\nShe still expects two rate cuts this year, but a",
+      "likes": 101,
+      "retweets": 13,
+      "url": "https://x.com/DeItaone/status/2021584620404248706"
     }
   ]
 }

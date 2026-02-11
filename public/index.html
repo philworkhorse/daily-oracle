@@ -510,7 +510,7 @@
         html += `</div></div>`;
       }
 
-      // The Sentence
+      // The Sentence (Pi's native output)
       if (r.sentence) {
         html += `
           <div class="reading-section">
@@ -519,6 +519,17 @@
               <div class="meaning-text">${r.sentence.meaning}</div>
               <div class="context">${r.sentence.context}</div>
             </div>
+          </div>
+        `;
+      }
+
+      // The Oracle's interpretation (weighted by fitness)
+      if (r.lexicon && r.lexicon.oracleSentence && r.lexicon.oracleSentence !== r.sentence?.text) {
+        html += `
+          <div class="reading-section" style="text-align: center; margin-top: -20px;">
+            <div style="font-size: 12px; font-family: 'IBM Plex Mono', monospace; color: var(--text-dim); letter-spacing: 2px; margin-bottom: 8px;">THE ORACLE HEARS</div>
+            <div style="font-size: 18px; color: var(--accent); font-style: italic; letter-spacing: 2px;">${r.lexicon.oracleMeaning}</div>
+            <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--text-dim); margin-top: 6px; opacity: 0.4;">${r.lexicon.oracleSentence}</div>
           </div>
         `;
       }
